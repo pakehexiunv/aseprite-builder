@@ -13,6 +13,7 @@ on:
         type: boolean
         required: true
         default: true
+
 env:
   BUILD_TYPE: Release
 
@@ -28,9 +29,9 @@ jobs:
         id: aseprite-link
         uses: a1393323447/fetch-release@main
         with:
-            group: aseprite
-            repo: aseprite
-            match: Aseprite-.*?-Source.zip
+          group: aseprite
+          repo: aseprite
+          match: Aseprite-.*?-Source.zip
 
   create-release:
     name: Create Release
@@ -60,11 +61,11 @@ jobs:
       contents: write
     runs-on: ${{ matrix.os }}
     strategy:
-        matrix:
-          # Ubuntu 26.04's static OpenSSL dependencies break bundled libarchive.
-          # Keep the last working Linux baseline until that integration is fixed.
-          os: [ windows-latest, ubuntu-24.04, macOS-latest ]
-        fail-fast: false
+      matrix:
+        # Ubuntu 26.04's static OpenSSL dependencies break bundled libarchive.
+        # Keep the last working Linux baseline until that integration is fixed.
+        os: [ windows-latest, ubuntu-24.04, macOS-latest ]
+      fail-fast: false
     steps:
       - name: Install Dependencies
         if: runner.os == 'Linux'
@@ -87,13 +88,13 @@ jobs:
           if [[ "${{ runner.os }}" == "Windows" ]] ; then
             choco install wget -y --no-progress
             wget https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-Windows-Release-x64.zip
-            7z x Skia-Windows-Release-x64.zip -d skia
+            7z x Skia-Windows-Release-x64.zip -oskia -y
           elif [[ "${{ runner.os }}" == "macOS" ]] ; then
             wget https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-macOS-Release-arm64.zip
-            7z x Skia-macOS-Release-arm64.zip -d skia
+            7z x Skia-macOS-Release-arm64.zip -oskia -y
           else
             wget https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-Linux-Release-x64.zip
-            7z x Skia-Linux-Release-x64.zip -d skia
+            7z x Skia-Linux-Release-x64.zip -oskia -y
           fi
       - uses: aseprite/get-ninja@main
       - uses: ilammy/msvc-dev-cmd@v1.13.0
